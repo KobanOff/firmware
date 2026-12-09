@@ -7,7 +7,7 @@
 #include "powerSave.h"
 #include "sd_functions.h"
 #include <ArduinoJson.h>
-bool needKeyBeep = false;
+extern void playKeyTone();
 
 #ifndef HAS_1_BUTTON
 #define HAS_1_BUTTON 0
@@ -264,7 +264,7 @@ keyStroke _getKeyPress() {
     KeyStroke.Clear();
     inputUnlock();
         if (key.pressed && bruceConfig.soundEnabled) {
-             needKeyBeep = true;
+        playKeyTone();
     }
     return key;
 } // Returns a keyStroke that the keyboards won't recognize by default
