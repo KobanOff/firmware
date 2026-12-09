@@ -7,7 +7,6 @@
 #include "powerSave.h"
 #include "sd_functions.h"
 #include <ArduinoJson.h>
-void _tone(unsigned int frequency, unsigned long duration = 0);
 
 #ifndef HAS_1_BUTTON
 #define HAS_1_BUTTON 0
