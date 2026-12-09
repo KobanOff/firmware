@@ -262,6 +262,9 @@ keyStroke _getKeyPress() {
     keyStroke key = KeyStroke;
     KeyStroke.Clear();
     inputUnlock();
+        if (key.pressed && bruceConfig.soundEnabled) {
+        _tone(random(850, 1950), 25);
+    }
     return key;
 } // Returns a keyStroke that the keyboards won't recognize by default
 
