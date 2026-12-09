@@ -611,6 +611,11 @@ void loop() {
 
     mainMenu.begin();
     delay(1);
+            extern bool needKeyBeep;
+        if (needKeyBeep) {
+            needKeyBeep = false;
+            _tone(random(850, 1950), 25);
+        }
 }
 #else
 
