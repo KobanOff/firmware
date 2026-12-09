@@ -439,10 +439,12 @@ void startup_sound() {
         playAudioFile(&SD, "/boot.wav");
     } else if (LittleFS.exists("/boot.wav")) {
         playAudioFile(&LittleFS, "/boot.wav");
-    } else {
-        _tone(880, 90);
-        delay(20);
-        _tone(1318, 220);        
+        } else {
+        _tone(1318, 45);
+        delay(10);
+        _tone(1661, 45);
+        delay(10);
+        _tone(1975, 180);
     }
 #else
     // Bip M5 just because it can. Does not bip if splashscreen is bypassed.
@@ -453,6 +455,9 @@ void startup_sound() {
     /*  2fix: menu infinite loop */
 #endif
 #endif
+}
+void playKeyTone() {
+    _tone(random(1100, 1900), 18);
 }
 
 /*********************************************************************
@@ -611,11 +616,6 @@ void loop() {
 
     mainMenu.begin();
     delay(1);
-            extern bool needKeyBeep;
-        if (needKeyBeep) {
-            needKeyBeep = false;
-            _tone(random(850, 1950), 25);
-        }
 }
 #else
 
