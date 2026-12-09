@@ -439,6 +439,10 @@ void startup_sound() {
         playAudioFile(&SD, "/boot.wav");
     } else if (LittleFS.exists("/boot.wav")) {
         playAudioFile(&LittleFS, "/boot.wav");
+    } else {
+        _tone(880, 90);
+        delay(20);
+        _tone(1318, 220);        
     }
 #else
     // Bip M5 just because it can. Does not bip if splashscreen is bypassed.
